@@ -8,5 +8,4 @@ The code was tested on Ubuntu 16.04 LTS, using Tensorflow r1.7 and Python 3.6
 ## News
 | Date  | Update |
 | ------------- | ------------- |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
+| 2018-06-21  | First implementation  |
