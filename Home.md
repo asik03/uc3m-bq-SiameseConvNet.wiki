@@ -16,12 +16,13 @@ This model has been designed to operate in devices which not require any trainin
 
 This implementation has been done by using a Siamese Neural Network, which consist of a double inference of two images on a same neural network with both equal weight and bias. After that, the outputs are compared between them and it can be obtained a conclusion from the output distances. This is the traditional procedure on how can we implement a Siamese Neural Network, but this project has tested a new way to use this kind of architectures.
 
-To understand it clearly, lets introduce it step by step. The model is basically divided in two blocks: the convolutional and the fully-connected block:
+To understand it clearly, lets introduce the implementation step by step. The model is basically divided in two blocks: the convolutional and the fully-connected block:
 
-![CSNN](https://drive.google.com/open?id=1XiyfqnLj_zMiaeKs7HuKHHFl9Ka5u3RY)
+IMAGE
 
-As you can see on the image above, the image inputs are 
+As you can see on the image above, the image inputs are preprocessed with Face alignment using [Multi-task CNN](https://kpzhang93.github.io/MTCNN_face_detection_alignment/index.html). On the training and evaluation procedures, the dataset to use are preprocessed completely with this implementation; and on the inference or predict procedure, it will be used on each inference. At the end of this step, the image is face-aligned and cropped in a N x N size.
 
+After that, both preprocessed input images are incorporated to the convolutional phase. On this repo we used a modified Inception-ResNet-V1 architecture, with their corresponded layers, excepting the final fully connected layer, which it's been removed from it. With this, what we obtain is an 1D array with 1792 positions that we can use for the next phase. This output is called _bottleneck_, and it can determine the features of the image that we will use to determine if both images are or not the same person.
 ## How do use it
 
 
