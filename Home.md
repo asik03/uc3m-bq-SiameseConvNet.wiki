@@ -18,7 +18,7 @@ This implementation has been done by using a Siamese Neural Network, which consi
 
 To understand it clearly, lets introduce it step by step. The model is basically divided in two blocks: the convolutional and the fully-connected block:
 
-![CSNN](https://drive.google.com/file/d/1XiyfqnLj_zMiaeKs7HuKHHFl9Ka5u3RY/view)
+![CSNN](https://drive.google.com/open?id=1XiyfqnLj_zMiaeKs7HuKHHFl9Ka5u3RY)
 
 As you can see on the image above, the image inputs are 
 
