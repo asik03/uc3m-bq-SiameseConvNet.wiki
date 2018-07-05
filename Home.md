@@ -23,6 +23,9 @@ IMAGE
 As you can see on the image above, the image inputs are pre-processed with Face alignment using [Multi-task CNN](https://kpzhang93.github.io/MTCNN_face_detection_alignment/index.html). On the training and evaluation procedures, the dataset to use are pre-processed completely with this implementation; and on the inference or predict procedure, it will be used on each inference. At the end of this step, the image is face-aligned and cropped in a N x N size.
 
 After that, both pre-processed input images are incorporated to the convolutional phase. On this repo we used a modified [Inception-ResNet-V1](https://github.com/davidsandberg/facenet/blob/master/src/models/inception_resnet_v1.py)architecture, with their corresponded layers, excepting the final fully connected layer, which it's been removed from it. With this, what we obtain is an 1D array with 1792 positions that we can use for the next phase. This output is called _bottleneck_, and it can determine the features of the image that we will use to determine if both images are or not the same person.
+
 ## How to use it
+
+## Evaluation and results
 
 
