@@ -31,9 +31,10 @@ After that, both pre-processed input images are incorporated to the convolutiona
 ### Filter dataset
 
 On this step we will use the `filter_dataset.py` python script to filter the LFW dataset. We just need to change the parameters depending on what we want to consider for training.
-`   create_filter_paths_txt(dataset_path, txt_with_new_dataset_train_paths, txt_with_new_dataset_eval_paths, min_num_images_per_class, max_num_images_per_class)
-    create_filtered_dataset(txt_with_new_dataset_train_paths, txt_with_new_dataset_eval_paths,filtered_dataset_train_path, filtered_dataset_eval_path)
-`
+* `create_filter_paths_txt(dataset_path, txt_with_new_dataset_train_paths, txt_with_new_dataset_eval_paths, min_num_images_per_class, max_num_images_per_class)`  
+* `create_filtered_dataset(txt_with_new_dataset_train_paths, txt_with_new_dataset_eval_paths,filtered_dataset_train_path, filtered_dataset_eval_path)`
+
+
 Anyways, the code that is needed to make it are commented with "#" in the main method. Just need to uncomment those lines we want to use and run the python file.
 
 ### Getting the bottlenecks
