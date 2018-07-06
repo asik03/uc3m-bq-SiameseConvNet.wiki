@@ -5,6 +5,8 @@ This is a [Tensorflow](https://www.tensorflow.org/) implementation based on [Fac
 ## Compatibility
 The code was tested on Ubuntu 16.04 LTS, using Tensorflow r1.7 and Python 3.6.
 
+## Dependences
+
 ## News
 | Date  | Update |
 | ------------- | ------------- |
@@ -25,8 +27,17 @@ As you can see on the image above, the image inputs are pre-processed with Face 
 After that, both pre-processed input images are incorporated to the convolutional phase. On this repo we used a modified [Inception-ResNet-V1](https://github.com/davidsandberg/facenet/blob/master/src/models/inception_resnet_v1.py)architecture, with their corresponded layers, excepting the final fully connected layer, which it's been removed from it. With this, what we obtain is an 1D array with 1792 positions that we can use for the next phase. This output is called _bottleneck_, and it can determine the features of the image that we will use to determine if both images are or not the same person.
 
 ## How to use it
+
 ### Filter dataset
+
 On this step we will use the `filter_dataset.py` python script to filter the LFW dataset. We just need to change the parameters depending on what we want to consider for training.
+`   create_filter_paths_txt(dataset_path, txt_with_new_dataset_train_paths, txt_with_new_dataset_eval_paths, min_num_images_per_class, max_num_images_per_class)
+    create_filtered_dataset(txt_with_new_dataset_train_paths, txt_with_new_dataset_eval_paths,filtered_dataset_train_path, filtered_dataset_eval_path)
+`
+Anyways, the code that is needed to make it are commented with "#" in the main method. Just need to uncomment those lines we want to use and run the python file.
+
+### Getting the bottlenecks
+This step will make the bottleneck inferences from the filtered dataset we have just made on the previous step.
 
 ## Evaluation and results
 
