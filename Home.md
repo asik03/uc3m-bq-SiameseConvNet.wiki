@@ -41,8 +41,8 @@ Anyways, the code that is needed to make it are commented with "#" in the main m
 
 ### Getting the bottlenecks
 This step will make the bottleneck inferences from the filtered dataset we have just made on the previous step. We will make it for the training and evaluation dataset. We just need to open the `inference_bottlenecks.py` file and put or uncoment this commands:
-`inference_bottlenecks(img_paths_txt_train_path, bottlenecks_train_dir)`
-`inference_bottlenecks(img_paths_txt_eval_path, bottlenecks_eval_dir)`
+* `inference_bottlenecks(img_paths_txt_train_path, bottlenecks_train_dir)`
+* `inference_bottlenecks(img_paths_txt_eval_path, bottlenecks_eval_dir)`
 After that, a two new directories will be created in the data path (this path can be modified alternatively)
 
 ## Evaluation and results
