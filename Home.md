@@ -22,9 +22,11 @@ To understand it clearly, lets introduce the implementation step by step. The mo
 
 ![CSNN](https://cdn1.imggmi.com/uploads/2018/7/7/f60c03a88a5378cecd0b13de0e7db3c8-full.jpg)
 
-As you can see on the image above, the image inputs are pre-processed with Face alignment using [Multi-task CNN](https://kpzhang93.github.io/MTCNN_face_detection_alignment/index.html). On the training and evaluation procedures, the dataset to use are pre-processed completely with this implementation; and on the inference or predict procedure, it will be used on each inference. At the end of this step, the image is face-aligned and cropped in a N x N size.
+As you can see on the image above, firstly the image inputs are pre-processed with Face alignment using [Multi-task CNN](https://kpzhang93.github.io/MTCNN_face_detection_alignment/index.html). On the training and evaluation procedures, the dataset to use are pre-processed completely with this implementation; on the inference or predict procedure, it will be used every time we do it. At the end of this step, the image is face-aligned and cropped in a N x N size.
 
 After that, both pre-processed input images are incorporated to the convolutional phase. On this repo we used a modified [Inception-ResNet-V1](https://github.com/davidsandberg/facenet/blob/master/src/models/inception_resnet_v1.py)architecture, with their corresponded layers, excepting the final fully connected layer, which it's been removed from it. With this, what we obtain is an 1D array with 1792 positions that we can use for the next phase. This output is called _bottleneck_, and it can determine the features of the image that we will use to determine if both images are or not the same person.
+
+Once the two bottlenecks are obtained, they are used for a new classification submodel. We make an euclidean distance between both arrays, obtaining a new positive values array called _Diff_. Then, the new classification consists of a fully connected model with a hidden layer of 512 neurons (this is not completely permanent, it can be modified for future improvements). The output consists of two classes, which indicates how strong is the similarity between the images.
 
 ## How to use it
 
@@ -38,7 +40,10 @@ On this step we will use the `filter_dataset.py` python script to filter the LFW
 Anyways, the code that is needed to make it are commented with "#" in the main method. Just need to uncomment those lines we want to use and run the python file.
 
 ### Getting the bottlenecks
-This step will make the bottleneck inferences from the filtered dataset we have just made on the previous step.
+This step will make the bottleneck inferences from the filtered dataset we have just made on the previous step. We will make it for the training and evaluation dataset. We just need to open the `inference_bottlenecks.py` file and put or uncoment this commands:
+`inference_bottlenecks(img_paths_txt_train_path, bottlenecks_train_dir)`
+`inference_bottlenecks(img_paths_txt_eval_path, bottlenecks_eval_dir)`
+After that, a two new directories will be created in the data path (this path can be modified alternatively)
 
 ## Evaluation and results
 
