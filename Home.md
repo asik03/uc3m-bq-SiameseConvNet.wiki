@@ -44,7 +44,12 @@ This step will make the bottleneck inferences from the filtered dataset we have 
 * `inference_bottlenecks(img_paths_txt_train_path, bottlenecks_train_dir)`
 * `inference_bottlenecks(img_paths_txt_eval_path, bottlenecks_eval_dir)`
 
-After that, a two new directories will be created in the data path (this path can be modified alternatively)
+After that, a two new directories will be created in the data path (this path can be modified alternatively).
+
+### Creating the classification tuples
+Once the bottlenecks are generated, we use them to generate a text file with tuples of bottleneck pairs and a label on each line. The param `num_tuples_per_class` indicates the number of tuples it will be generated for each class. This can be run on the `pre_input` python file:
+* ` create_diff_dataset_txt(bottlenecks_train_dir, diff_dataset_txt_train_path, num_tuples_per_class)`
+* ` create_diff_dataset_txt(bottlenecks_eval_dir, diff_dataset_txt_eval_path, num_tuples_per_class=1)`
 
 ## Evaluation and results
 
