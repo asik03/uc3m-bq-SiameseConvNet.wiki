@@ -46,7 +46,7 @@ On this step we will use the `filter_dataset.py` python script to filter the LFW
 Anyways, the code that is needed to make it are commented with "#" in the main method. Just need to uncomment those lines we want to use and run the python file.
 
 #### Getting the bottlenecks
-This step will make the bottleneck inferences from the filtered dataset we have just made on the previous step. We will make it for the training and evaluation dataset. We just need to open the `inference_bottlenecks.py` file and put or uncoment this commands:
+This step will make the bottleneck inferences from the filtered dataset we have just made on the previous step. These bottlenecks are obtained with pre-trained Inception-ResNet-V1 weights from faceNet [here](https://drive.google.com/file/d/1R77HmFADxe87GmoLwzfgMu_HY0IhcyBz/view). We will make it for the training and evaluation dataset. We just need to open the `inference_bottlenecks.py` file and put or uncomment this commands:
 * `inference_bottlenecks(img_paths_txt_train_path, bottlenecks_train_dir)`
 * `inference_bottlenecks(img_paths_txt_eval_path, bottlenecks_eval_dir)`
 
