@@ -35,8 +35,8 @@ After that, both pre-processed input images are incorporated to the convolutiona
 Once the two bottlenecks are obtained, they are used for a new classification submodel. We make an euclidean distance between both arrays, obtaining a new positive values array called _Diff_. Then, the new classification consists of a fully connected model with a hidden layer of 512 neurons (this is not completely permanent, it can be modified for future improvements). The output consists of two classes, which indicates how strong is the similarity between the images.
 
 ## How to use it
-
-### Filter dataset
+### Prepairing data
+#### Filter dataset
 
 On this step we will use the `filter_dataset.py` python script to filter the LFW dataset. We just need to change the parameters depending on what we want to consider for training.
 * `create_filter_paths_txt(dataset_path, txt_with_new_dataset_train_paths, txt_with_new_dataset_eval_paths, min_num_images_per_class, max_num_images_per_class)`  
@@ -45,19 +45,19 @@ On this step we will use the `filter_dataset.py` python script to filter the LFW
 
 Anyways, the code that is needed to make it are commented with "#" in the main method. Just need to uncomment those lines we want to use and run the python file.
 
-### Getting the bottlenecks
+#### Getting the bottlenecks
 This step will make the bottleneck inferences from the filtered dataset we have just made on the previous step. We will make it for the training and evaluation dataset. We just need to open the `inference_bottlenecks.py` file and put or uncoment this commands:
 * `inference_bottlenecks(img_paths_txt_train_path, bottlenecks_train_dir)`
 * `inference_bottlenecks(img_paths_txt_eval_path, bottlenecks_eval_dir)`
 
 After that, a two new directories will be created in the data path (this path can be modified alternatively).
 
-### Creating the classification tuples
+#### Creating the classification tuples
 Once the bottlenecks are generated, we use them to generate a text file with tuples of bottleneck pairs and a label on each line. The param `num_tuples_per_class` indicates the number of tuples it will be generated for each class. This can be run on the `pre_input` python file:
 * ` create_diff_dataset_txt(bottlenecks_train_dir, diff_dataset_txt_train_path, num_tuples_per_class)`
 * ` create_diff_dataset_txt(bottlenecks_eval_dir, diff_dataset_txt_eval_path, num_tuples_per_class=1)`
 
-### Generating TF-Record files
+#### Generating TF-Record files
 Creates the evaluation and training TF-Record dataset files used by the model, based on the bottlenecks generated before. On the `pre_input` file, add or uncomment the following code on the main method:
 * `generate_tfrecord_files(diff_dataset_txt_train_path, "./data/tfrecord_train_file")`
 * `generate_tfrecord_files(diff_dataset_txt_eval_path, "./data/tfrecord_eval_file")`
