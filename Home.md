@@ -65,6 +65,9 @@ Creates the evaluation and training TF-Record dataset files used by the model, b
 ### Training the model
 To train the model, we just need to load the training TF-Record dataset into the model, and run the `train.py` file. It's based on a fully connected classifier as we mention before. Inside `train.py`, we can modify the hiper-parameters: `max_steps`, `num_classes`, `dropout_keep_prob`, `learning_rate` and `batch_size`.
 
+### Evaluating the model
+Once the model is trained, we proceed to evaluate the results. From the `eval.py` script we can obtain different kind of results such us the confusion matrix. To obtain then we just need to run this python file.
+
 ## Evaluation and results
 
 
