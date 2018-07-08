@@ -57,6 +57,12 @@ Once the bottlenecks are generated, we use them to generate a text file with tup
 * ` create_diff_dataset_txt(bottlenecks_train_dir, diff_dataset_txt_train_path, num_tuples_per_class)`
 * ` create_diff_dataset_txt(bottlenecks_eval_dir, diff_dataset_txt_eval_path, num_tuples_per_class=1)`
 
+### Generating TF-Record files
+Creates the evaluation and training TF-Record dataset files used by the model, based on the bottlenecks generated before. On the `pre_input` file, add or uncomment the following code:
+* `generate_tfrecord_files(diff_dataset_txt_train_path, "./data/tfrecord_train_file")`
+* `generate_tfrecord_files(diff_dataset_txt_eval_path, "./data/tfrecord_eval_file")`
+
+
 ## Evaluation and results
 
 
