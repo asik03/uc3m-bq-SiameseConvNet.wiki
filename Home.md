@@ -62,6 +62,13 @@ Creates the evaluation and training TF-Record dataset files used by the model, b
 * `generate_tfrecord_files(diff_dataset_txt_train_path, "./data/tfrecord_train_file")`
 * `generate_tfrecord_files(diff_dataset_txt_eval_path, "./data/tfrecord_eval_file")`
 
+### Training the model
+To train the model, we just need to load the training TF-Record dataset into the model, and run the `train.py` file. Inside `train.py`, we can modify the hiper-parameters:
+** `max_steps`:
+** `num_classes`
+** `dropout_keep_prob`
+** `learning_rate`
+** `batch_size`
 
 ## Evaluation and results
 
