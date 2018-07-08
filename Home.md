@@ -5,7 +5,13 @@ This is a [Tensorflow](https://www.tensorflow.org/) implementation based on [Fac
 ## Compatibility
 The code was tested on Ubuntu 16.04 LTS, using Tensorflow r1.7 and Python 3.6.
 
-## Dependences
+## Requirements
+Anaconda is suggested to make a virtual and independent python environment.
+* Anaconda
+* Tensorflow
+* Numpy
+* CV2
+* DLib
 
 ## News
 | Date  | Update |
