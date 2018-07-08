@@ -26,7 +26,7 @@ This implementation has been done by using a Siamese Neural Network, which consi
 
 To understand it clearly, lets introduce the implementation step by step. The model is basically divided in two blocks: the convolutional and the fully-connected block:
 
-![CSNN](https://imgur.com/JkeWYHC)
+![CSNN](https://ibb.co/iaJLBo)
 
 As you can see on the image above, firstly the image inputs are pre-processed with Face alignment using [Multi-task CNN](https://kpzhang93.github.io/MTCNN_face_detection_alignment/index.html). On the training and evaluation procedures, the dataset to use are pre-processed completely with this implementation; on the inference or predict procedure, it will be used every time we do it. At the end of this step, the image is face-aligned and cropped in a N x N size.
 
