@@ -10,8 +10,8 @@ Anaconda is suggested to make a virtual and independent python environment.
 * Anaconda
 * Tensorflow
 * Numpy
-* CV2
-* DLib
+* Cv2
+* Dlib
 
 ## News
 | Date  | Update |
