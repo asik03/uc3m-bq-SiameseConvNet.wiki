@@ -20,7 +20,7 @@ Anaconda is suggested to make a virtual and independent python environment.
 
 ## How it's made
 
-This model has been designed to operate in devices which not require any training step on them. The model is trained before it is used in that kind of hardware. s implementation can be 
+This model has been designed to operate in devices which do not require any training step on them. The model is trained before it is used in that kind of hardware.
 
 This implementation has been done by using a Siamese Neural Network, which consist of a double inference of two images on a same neural network with both equal weight and bias. After that, the outputs are compared between them and it can be obtained a conclusion from the output distances. This is the traditional procedure on how can we implement a Siamese Neural Network, but this project has tested a new way to use this kind of architectures.
 
@@ -30,7 +30,7 @@ To understand it clearly, lets introduce the implementation step by step. The mo
 
 As you can see on the image above, firstly the image inputs are pre-processed with Face alignment using [Multi-task CNN](https://kpzhang93.github.io/MTCNN_face_detection_alignment/index.html). On the training and evaluation procedures, the dataset to use are pre-processed completely with this implementation; on the inference or predict procedure, it will be used every time we do it. At the end of this step, the image is face-aligned and cropped in a N x N size.
 
-After that, both pre-processed input images are incorporated to the convolutional phase. On this repo we used a modified [Inception-ResNet-V1](https://github.com/davidsandberg/facenet/blob/master/src/models/inception_resnet_v1.py)architecture, with their corresponded layers, excepting the final fully connected layer, which it's been removed from it. With this, what we obtain is an 1D array with 1792 positions that we can use for the next phase. This output is called _bottleneck_, and it can determine the features of the image that we will use to determine if both images are or not the same person.
+After that, both pre-processed input images are incorporated to the convolutional phase. On this repo we used a modified [Inception-ResNet-V1](https://github.com/davidsandberg/facenet/blob/master/src/models/inception_resnet_v1.py)architecture, with their corresponded layers, excepting the final fully connected layer, which it's been removed from it. With this, what we obtain is an 1D array with 1792 positions that we can use for the next phase. However, in next implementations, a new dynamic feature allows to configure our own architecture. MobileNetV2 and MobileNetV3 are already implemented. This output is called _bottleneck_, and it can determine the features of the image that we will use to determine if both images are or not the same person.
 
 Once the two bottlenecks are obtained, they are used for a new classification submodel. We make an euclidean distance between both arrays, obtaining a new positive values array called _Diff_. Then, the new classification consists of a fully connected model with a hidden layer of 512 neurons (this is not completely permanent, it can be modified for future improvements). The output consists of two classes, which indicates how strong is the similarity between the images.
 
