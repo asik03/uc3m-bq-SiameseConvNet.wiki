@@ -17,7 +17,7 @@ Anaconda is suggested to make a virtual and independent python environment.
 | Date  | Update |
 | ------------- | ------------- |
 | 2018-06-21  | First implementation  |
-
+| 2020-04-14| Dynamic implementation of CNN block. Updated readme |
 ## How it's made
 
 This model has been designed to operate in devices which do not require any training step on them. The model is trained before it is used in that kind of hardware.
@@ -26,7 +26,7 @@ This implementation has been done by using a Siamese Neural Network, which consi
 
 To understand it clearly, lets introduce the implementation step by step. The model is basically divided in two blocks: the convolutional and the fully-connected block:
 
-![CSNN](https://cdn1.imggmi.com/uploads/2018/7/8/3592ba411fc2a965dc21325888df52b0-full.jpg)
+![CSNN](https://i.imgur.com/viBXv55.jpg)
 
 As you can see on the image above, firstly the image inputs are pre-processed with Face alignment using [Multi-task CNN](https://kpzhang93.github.io/MTCNN_face_detection_alignment/index.html). On the training and evaluation procedures, the dataset to use are pre-processed completely with this implementation; on the inference or predict procedure, it will be used every time we do it. At the end of this step, the image is face-aligned and cropped in a N x N size.
 
